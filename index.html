@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Produtos reembalados com garantia de 1 ano e até 15 dias de entrega. Qualidade Casas Bahia com preços especiais.">
+    <meta name="keywords" content="reembalados, casas bahia, produtos com garantia, eletrônicos, eletrodomésticos">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/avif" href="favicon.png">
+
+    <title>REEMBALADOS DA CB - Produtos com Garantia e Qualidade Casas Bahia</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #0033C6;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            max-width: 300px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-top: 10px;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 15px 30px;
+            text-decoration: none;
+            color: #0033C6;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: #f0f0f0;
+            border-bottom: 3px solid #0033C6;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === GRID MELHORADO === */
+        .products-grid {
+            display: grid;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* 1 coluna no celular */
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 2 colunas no tablet */
+        @media (min-width: 601px) and (max-width: 899px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 3 colunas no computador */
+        @media (min-width: 900px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,51,198,0.25);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-badge {
+            background: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .product-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+
+        .buy-button {
+            background: #0033C6;
+            color: white;
+            display: block;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .buy-button:hover {
+            background: #0028a3;
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: #0033C6;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        .footer-with-selo {
+    display: flex;
+    justify-content: center;   /* Centraliza todo o conteúdo no meio */
+    align-items: center;        /* Alinha verticalmente */
+    gap: 20px;                  /* Espaço entre o texto e o selo */
+    padding: 15px 20px;
+    text-align: center;         /* Garante centragem do texto */
+}
+
+.footer-with-selo .selo {
+    width: 150px;   /* tamanho da imagem */
+    height: auto;
+}
+.product-prices {
+    margin: 10px 0 15px;
+}
+
+.old-price {
+    font-size: 18px;
+    color: #777;
+    text-decoration: line-through;
+    display: block;
+}
+
+.new-price {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0038ef; /* vermelho forte */
+    display: block;
+    margin-top: 5px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <img src="logo.svg" alt="Logo Casas Bahia" class="logo">
+        <h1>REEMBALADOS DA CB</h1>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#home" class="nav-link active" onclick="showPage('home')">Início</a></li>
+        <li><a href="#sobre" class="nav-link" onclick="showPage('sobre')">Sobre Nós</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+
+    <div class="products-grid">
+
+        <!-- PRODUTO 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="produtos/gelad.jpg" alt="Geladeira">
+            </div>
+
+            <div class="product-info">
+                <span class="product-badge">REEMBALADO</span>
+
+                <h3 class="product-title">
+                    Geladeira Brastemp 375L BRM44HK Frost Free Duplex Extrafrio Fresh Zone Inox - 110V
+                </h3>
+
+                <div class="product-prices">
+                    <span class="old-price">R$ 3.579,00</span>
+                    <span class="new-price">R$ 993,40</span>
+                </div>
+
+                <a href="https://geladeira-brastemp-375-l-brm-44-hkcbcasasbahiablackfriday.vercel.app/" 
+                   target="_blank" class="buy-button">
+                   COMPRAR AGORA
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUTO 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="produtos/motog56.png" alt="Motorola Moto G56">
+            </div>
+
+            <div class="product-info">
+                <span class="product-badge">REEMBALADO</span>
+
+                <h3 class="product-title">
+                    Smartphone Motorola Moto G56 5G 256GB 8GB RAM, TurboPower 33W - Verde
+                </h3>
+
+                <div class="product-prices">
+                    <span class="old-price">R$ 1.799,00</span>
+                    <span class="new-price">R$ 499,90</span>
+                </div>
+
+                <a href="https://motorolamotogcasasbahiablackfriday.vercel.app/"
+                   target="_blank" class="buy-button">
+                   COMPRAR AGORA
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUTO 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="produtos/fritadeira.png" alt="Fritadeira">
+            </div>
+
+            <div class="product-info">
+                <span class="product-badge">REEMBALADO</span>
+
+                <h3 class="product-title">
+                    Fritadeira Elétrica Sem Óleo Air Fryer WAP Oven WAOD2 12L 1800W Black Inox - 110V
+                </h3>
+
+                <div class="product-prices">
+                    <span class="old-price">R$ 671,00</span>
+                    <span class="new-price">R$ 189,90</span>
+                </div>
+
+                <a href="https://www.casasbahia.com.br/fritadeira-eletrica-sem-oleo-air-fryer-wap-oven-waod2-antiaderente-12-litros-1800w-black-inox/p/55066710"
+                   target="_blank" class="buy-button">
+                   COMPRAR AGORA
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUTO 4 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="produtos/Playstation5.png" alt="PlayStation®5">
+            </div>
+
+            <div class="product-info">
+                <span class="product-badge">REEMBALADO</span>
+
+                <h3 class="product-title">
+                    Pack Console PlayStation®5 Digital 825GB – ASTRO BOT + Gran Turismo 7
+                </h3>
+
+                <div class="product-prices">
+                    <span class="old-price">R$ 3.999,90</span>
+                    <span class="new-price">R$ 2.199,90</span>
+                </div>
+
+                <a href="https://www.casasbahia.com.br/pack-console-playstation-5-edicao-digital-825gb-astro-bot-e-gran-turismo-7/p/1572582933"
+                   target="_blank" class="buy-button">
+                   COMPRAR AGORA
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- Você pode adicionar mais cards aqui sem quebrar nada -->
+        </div>
+
+    </div>
+
+    <!-- SOBRE -->
+    <div id="sobre" class="page">
+            <div class="about-section">
+                <h2>Sobre a REEMBALADOS DA CB</h2>
+                
+                <p>Bem-vindo à <strong>REEMBALADOS DA CB</strong>, sua fonte confiável para produtos de alta qualidade com preços especiais! Somos uma divisão especializada das <span class="highlight">Casas Bahia</span>, dedicada a oferecer produtos reembalados com a mesma excelência e confiabilidade que você espera da marca número 1 do Brasil.</p>
+
+                <h3>O Que São Produtos Reembalados?</h3>
+                <p>Nossos produtos reembalados são itens que passaram por uma rigorosa inspeção de qualidade e foram cuidadosamente reembalados para atender aos mais altos padrões. Estes produtos podem ter sido devolvidos por diversos motivos, como desistência de compra, pequenas avarias na embalagem original ou simplesmente por terem sido utilizados em exposições de loja.</p>
+
+                <p><strong>O importante é:</strong> Todos os produtos estão em <span class="highlight">perfeitas condições de funcionamento</span> e passam por testes rigorosos antes de serem disponibilizados para venda. Você recebe um produto de qualidade, com garantia completa, por um preço muito mais acessível!</p>
+
+                <h3>Por Que Escolher a REEMBALADOS DA CB?</h3>
+                
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h4>✓ Garantia de 1 Ano</h4>
+                        <p>Todos os nossos produtos reembalados vêm com garantia completa de 1 ano, garantindo sua total tranquilidade e segurança na compra.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h4>✓ Qualidade Garantida</h4>
+                        <p>Cada item passa por inspeção técnica detalhada e testes de funcionalidade antes de ser reembalado e disponibilizado para venda.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h4>✓ Preços Imbatíveis</h4>
+                        <p>Economia real sem abrir mão da qualidade. Produtos premium a preços que cabem no seu bolso.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <h4>✓ Confiança Casas Bahia</h4>
+                        <p>Toda a credibilidade e tradição da maior rede varejista do Brasil ao seu lado.</p>
+                    </div>
+                </div>
+
+                <h3>Informações Importantes de Entrega</h3>
+                <p>Trabalhamos com <strong>prazo de entrega de 3 a 15 dias úteis</strong>, contados a partir da confirmação do pagamento. Este prazo pode variar conforme sua localização e disponibilidade do produto. Nosso compromisso é entregar seu produto com segurança e agilidade!</p>
+
+                <h3>Compra 100% Segura</h3>
+                <p>Sua segurança é nossa prioridade. Utilizamos os mais modernos sistemas de criptografia e proteção de dados para garantir que sua compra seja realizada com total segurança. Além disso, contamos com múltiplas opções de pagamento e parcelamento para facilitar sua aquisição.</p>
+
+                <h3>Sustentabilidade e Consumo Consciente</h3>
+                <p>Ao escolher um produto reembalado, você também está contribuindo para um consumo mais sustentável e responsável. Ajudamos a reduzir o desperdício e damos uma segunda chance a produtos perfeitos que, de outra forma, poderiam ser descartados.</p>
+
+                <p style="margin-top: 40px; font-size: 1.2em; text-align: center; color: #0033C6; font-weight: bold;">
+                    Aproveite as melhores oportunidades em produtos de qualidade. A economia inteligente começa aqui!
+                </p>
+            </div>
+        </div>
+    </main>
+
+<footer class="footer-with-selo">
+    <p><strong>Casas Bahia 2025 © Todos os Direitos Reservados</strong></p>
+    <img src="selosslcomprasegura.webp" alt="Compra Segura" class="selo">
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+        document.getElementById(pageId).classList.add('active');
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
